@@ -4,14 +4,16 @@
 <meta charset="UTF-8">
 <title>Protocolo · Leandro</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#2f6bff">
+<meta name="theme-color" content="#0b0f17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Protocolo">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
   :root{
-    --bg:#f2f2f5;--card:#fff;--ink:#1c2431;--muted:#8a94a3;--muted2:#aab2be;--line:#ececf1;
+    --bg:#0b0f17;--card:#141a25;--ink:#e9edf5;--muted:#98a2b3;--muted2:#6f7a8c;--line:#232b3a;
     --blue:#2f6bff;--purple:#7c4dff;--green:#22c55e;--orange:#f59e0b;--red:#ef4444;--teal:#0ea5a0;
     --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   }
@@ -29,7 +31,7 @@
   .hero .d{font-family:var(--mono);font-size:12px;opacity:.8;margin-top:8px;text-transform:capitalize}
   h2.page{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
   .page-sub{color:var(--muted);font-size:13px;margin-bottom:14px}
-  .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,30,50,.05),0 1px 1px rgba(20,30,50,.03)}
+  .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.35),0 1px 1px rgba(0,0,0,.25)}
   .card .lbl{margin-bottom:8px;display:flex;align-items:center;gap:6px}
   .big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
   .big small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
@@ -39,7 +41,7 @@
   .val-blue{color:var(--blue)}.val-purple{color:var(--purple)}.val-green{color:var(--green)}.val-orange{color:var(--orange)}
   .pcard .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
   .pcard .pct{font-size:22px;font-weight:800;color:var(--blue)}
-  .track{height:9px;background:#eef0f4;border-radius:6px;overflow:hidden}
+  .track{height:9px;background:#1e2635;border-radius:6px;overflow:hidden}
   .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#2f6bff,#7c4dff)}
   .weeks{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--blue)}
   .weeks span.off{color:var(--muted2)}
@@ -49,26 +51,26 @@
   .comp .nm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
   .comp .amt{font-size:26px;font-weight:800;margin:4px 0 1px}
   .comp .sub{font-size:12px;color:var(--muted)}
-  .entry{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(20,30,50,.05)}
+  .entry{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
   .entry .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .entry .date{font-weight:800;font-size:15px}.entry .dow{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase}
-  .aplic{margin-left:auto;border:none;background:#eef1f6;color:var(--muted);font-weight:700;font-size:12.5px;
+  .aplic{margin-left:auto;border:none;background:#1e2635;color:var(--muted);font-weight:700;font-size:12.5px;
     padding:7px 13px;border-radius:20px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;transition:.15s}
   .aplic .dot{width:8px;height:8px;border-radius:50%;background:var(--muted2)}
-  .aplic.done{background:#e6efff;color:var(--blue)}.aplic.done .dot{background:var(--blue)}
-  .aplic.done.tz{background:#fff2e0;color:var(--orange)}.aplic.done.tz .dot{background:var(--orange)}
+  .aplic.done{background:#1b2a4a;color:var(--blue)}.aplic.done .dot{background:var(--blue)}
+  .aplic.done.tz{background:#3a2a14;color:var(--orange)}.aplic.done.tz .dot{background:var(--orange)}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-  .chip{border:1px solid var(--line);background:#fafbfc;color:var(--muted);font-size:12px;font-weight:600;
+  .chip{border:1px solid var(--line);background:#0f1521;color:var(--muted);font-size:12px;font-weight:600;
     padding:5px 10px;border-radius:20px;cursor:pointer;user-select:none;transition:.12s}
-  .chip.on{background:#fff0f0;border-color:#f6caca;color:#d0473f}
-  .obs{width:100%;border:1px solid var(--line);background:#fafbfc;border-radius:12px;padding:9px 12px;font-size:13px;
+  .chip.on{background:#3a1b1f;border-color:#6b2a30;color:#ff8a86}
+  .obs{width:100%;border:1px solid var(--line);background:#0f1521;border-radius:12px;padding:9px 12px;font-size:13px;
     font-family:inherit;color:var(--ink);resize:none}
   .obs::placeholder{color:var(--muted2)}
   .wkhd{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink);
     text-transform:uppercase;margin:16px 2px 10px;display:flex;align-items:center;gap:10px}
-  .wkhd .tag{margin-left:auto;font-size:11px;background:#e6efff;color:var(--blue);padding:3px 9px;border-radius:12px}
+  .wkhd .tag{margin-left:auto;font-size:11px;background:#1b2a4a;color:var(--blue);padding:3px 9px;border-radius:12px}
   .wkhd .ln{flex:1;height:1px;background:var(--line)}
-  .measure-in{width:100%;border:1px solid var(--line);background:#fafbfc;border-radius:12px;padding:8px 11px;font-size:13px;font-family:inherit;color:var(--ink)}
+  .measure-in{width:100%;border:1px solid var(--line);background:#0f1521;border-radius:12px;padding:8px 11px;font-size:13px;font-family:inherit;color:var(--ink)}
   .blk{margin-bottom:6px}
   .blk .th{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
     color:var(--blue);margin:14px 4px 6px;display:flex;align-items:center;gap:7px}
@@ -82,29 +84,29 @@
   .li .r{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);white-space:nowrap;font-family:var(--mono)}
   .macrorow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
   .mc{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px}
-  .mc.p{background:#e4f8ec;color:#118a4e}.mc.c{background:#e6efff;color:var(--blue)}
-  .mc.g{background:#fff2e0;color:#b4740a}.mc.k{background:#efeaff;color:var(--purple)}
-  .totals{background:linear-gradient(135deg,#f0f4ff,#f6f0ff);border:1px solid #e6e2f5;border-radius:16px;padding:14px;margin-bottom:12px}
+  .mc.p{background:#143024;color:#5fd39a}.mc.c{background:#1b2a4a;color:var(--blue)}
+  .mc.g{background:#3a2a14;color:#ffb75a}.mc.k{background:#2a1f4a;color:var(--purple)}
+  .totals{background:linear-gradient(135deg,#141b2e,#1c1630);border:1px solid #2a2f4a;border-radius:16px;padding:14px;margin-bottom:12px}
   .totals .row{display:flex;justify-content:space-around;text-align:center}
   .totals .row .k{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
   .totals .row .v{font-size:20px;font-weight:800;margin-top:2px}
-  .now-badge{display:inline-flex;align-items:center;gap:6px;background:#e6efff;color:var(--blue);font-weight:700;
+  .now-badge{display:inline-flex;align-items:center;gap:6px;background:#1b2a4a;color:var(--blue);font-weight:700;
     font-size:12px;padding:5px 11px;border-radius:20px;font-family:var(--mono)}
   .todo{display:flex;align-items:center;gap:10px}
   .todo .ic{font-size:20px}
   .note{font-size:12px;color:var(--muted);padding:2px 4px 0}
-  .risk{background:#fff5f5;border:1px solid #f6d2d2;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#b23b34;margin-top:4px}
-  .risk b{color:#912b25}
-  .win{background:#f0faf4;border:1px solid #c6e9d4;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#1a7a3a;margin-bottom:8px}
-  .win b{color:#146130}
+  .risk{background:#2a1416;border:1px solid #4a2024;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#ff8a86;margin-top:4px}
+  .risk b{color:#ffb3b0}
+  .win{background:#122619;border:1px solid #1f4a2c;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#6fd69a;margin-bottom:8px}
+  .win b{color:#9ee8bb}
   .escada{margin-top:10px}
   .escada .step{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px solid var(--line)}
   .escada .step:first-child{border-top:none}
   .escada .step .bar{width:4px;height:26px;border-radius:2px;flex-shrink:0}
   .escada .step .s-phase{font-weight:700;font-size:13px}
   .escada .step .s-kcal{font-size:12px;color:var(--muted)}
-  .escada .step .badge{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;background:#e6efff;color:var(--blue);padding:3px 8px;border-radius:10px}
-  nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  .escada .step .badge{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;background:#1b2a4a;color:var(--blue);padding:3px 8px;border-radius:10px}
+  nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,17,25,.94);backdrop-filter:blur(10px);
     border-top:1px solid var(--line);display:flex;max-width:520px;margin:0 auto;padding:6px 0 env(safe-area-inset-bottom)}
   nav button{flex:1;background:none;border:none;padding:8px 0 10px;cursor:pointer;color:var(--muted2);
     font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.03em;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -117,7 +119,7 @@
   .wk-rule .ri{font-weight:700;font-size:13px}
   .wk-rule .ra{font-size:12px;color:var(--muted);margin-top:1px}
   .wk-form{display:flex;gap:8px;margin:6px 0 2px}
-  .wk-form input{flex:1;border:1px solid var(--line);background:#fafbfc;border-radius:12px;padding:9px 11px;font-size:13px;font-family:inherit;color:var(--ink)}
+  .wk-form input{flex:1;border:1px solid var(--line);background:#0f1521;border-radius:12px;padding:9px 11px;font-size:13px;font-family:inherit;color:var(--ink)}
   .wk-btn{border:none;background:linear-gradient(135deg,#2f6bff,#7c4dff);color:#fff;font-weight:700;font-size:13px;padding:9px 15px;border-radius:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
   .wk-verdict{border-radius:14px;padding:12px 14px;font-size:13px;margin-bottom:10px}
   .wk-verdict .vt{font-weight:800;font-size:14px;display:flex;align-items:center;gap:7px;margin-bottom:3px}
@@ -130,11 +132,11 @@
   .dl.pu{color:var(--blue)}.dl.pd{color:var(--orange)}
   .del{margin-left:auto;border:none;background:none;color:var(--muted2);font-size:16px;cursor:pointer;padding:0 2px;line-height:1}
   .wk-bk{display:flex;gap:8px;margin:10px 0 4px}
-  .wk-bk-btn{flex:1;border:1px solid var(--line);background:#fafbfc;color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 10px;border-radius:12px;cursor:pointer;font-family:inherit}
-  .wk-bk-btn:active{background:#eef1f6}
+  .wk-bk-btn{flex:1;border:1px solid var(--line);background:#0f1521;color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 10px;border-radius:12px;cursor:pointer;font-family:inherit}
+  .wk-bk-btn:active{background:#1e2635}
 
   .loading{padding:60px 20px;text-align:center;color:var(--muted);font-size:13px}
-  .loaderr{margin:16px;background:#fff5f5;border:1px solid #f6d2d2;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#b23b34}
+  .loaderr{margin:16px;background:#2a1416;border:1px solid #4a2024;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#ff8a86}
 </style>
 </head>
 <body>
@@ -502,24 +504,24 @@ function recentDoseChange(dir){
 }
 function diasTxt(n){return n===0?'hoje':'há '+n+(n===1?' dia':' dias');}
 function verdictHTML(arr){
-  if(arr.length<2){return '<div class="wk-verdict" style="background:#f2f4f8;color:var(--muted)">Registre pelo menos 2 semanas (de preferência 3 a 4) para a leitura de tendência aparecer aqui.</div>';}
+  if(arr.length<2){return '<div class="wk-verdict" style="background:#1e2635;color:var(--muted)">Registre pelo menos 2 semanas (de preferência 3 a 4) para a leitura de tendência aparecer aqui.</div>';}
   var dP,dC,janela;
   if(arr.length>=4){var rec=arr.slice(-2), old=arr.slice(-4,-2); dP=avg(rec,'peso')-avg(old,'peso'); dC=avg(rec,'cint')-avg(old,'cint'); janela='média das últimas 2 vs 2 anteriores';}
   else{var last=arr[arr.length-1], first=arr[0]; dP=wkNum(last.peso)-wkNum(first.peso); dC=wkNum(last.cint)-wkNum(first.cint); janela='poucos dados ainda, leitura provisória';}
   var bg,col,icon,ttl,act;
   if(!isNaN(dP)&&dP<=-0.3){
     var rd=recentDoseChange('down');
-    if(rd){bg='#fff2e0';col='#b4740a';icon='🟠';ttl='Peso caiu, mas você baixou a dose '+diasTxt(rd.days);act='Provável água saindo depois da redução de dose ('+fmt(parse(rd.change.date))+'), não perda de músculo nem falta de comida. Não suba a comida por causa disso: segure e releia depois de ~2 semanas.';}
-    else{bg='#fff2e0';col='#b4740a';icon='🟠';ttl='Peso caiu';act='Você recuou de novo. Retome o superávit leve e sustente; o inchaço da reintrodução passa.';}
+    if(rd){bg='#3a2a14';col='#ffb75a';icon='🟠';ttl='Peso caiu, mas você baixou a dose '+diasTxt(rd.days);act='Provável água saindo depois da redução de dose ('+fmt(parse(rd.change.date))+'), não perda de músculo nem falta de comida. Não suba a comida por causa disso: segure e releia depois de ~2 semanas.';}
+    else{bg='#3a2a14';col='#ffb75a';icon='🟠';ttl='Peso caiu';act='Você recuou de novo. Retome o superávit leve e sustente; o inchaço da reintrodução passa.';}
   }
   else if(!isNaN(dC)&&!isNaN(dP)&&dC>=1.0&&dP>=0.3){
     var ru=recentDoseChange('up');
-    if(ru){bg='#fff2e0';col='#b4740a';icon='🟠';ttl='Peso e cintura subiram, mas você subiu a dose '+diasTxt(ru.days);act='Parte desse ganho é provável retenção de água da subida de dose ('+fmt(parse(ru.change.date))+'), não gordura. Não corte caloria agora: espere a dose assentar (cerca de 2 semanas) e releia. Só corte se peso E cintura continuarem subindo depois disso.';}
-    else{bg='#fff5f5';col='#b23b34';icon='🔴';ttl='Peso e cintura subindo juntos';act='Superávit grande demais. Tire ~150 a 200 kcal (ex.: menos arroz ou 1 scoop de whey), sem zerar a comida.';}
+    if(ru){bg='#3a2a14';col='#ffb75a';icon='🟠';ttl='Peso e cintura subiram, mas você subiu a dose '+diasTxt(ru.days);act='Parte desse ganho é provável retenção de água da subida de dose ('+fmt(parse(ru.change.date))+'), não gordura. Não corte caloria agora: espere a dose assentar (cerca de 2 semanas) e releia. Só corte se peso E cintura continuarem subindo depois disso.';}
+    else{bg='#2a1416';col='#ff8a86';icon='🔴';ttl='Peso e cintura subindo juntos';act='Superávit grande demais. Tire ~150 a 200 kcal (ex.: menos arroz ou 1 scoop de whey), sem zerar a comida.';}
   }
-  else if(!isNaN(dC)&&dC>=1.0){bg='#fff5f5';col='#b23b34';icon='🔴';ttl='Cintura subindo com o peso parado';act='Não suba a comida. Provável água, intestino ou medida; segure e remeça na próxima semana. Se persistir 2 semanas, tire ~150 kcal.';}
-  else if(!isNaN(dP)&&dP>=0.3){bg='#f0faf4';col='#1a7a3a';icon='🟢';ttl='Só o peso subiu, cintura segurando';act='É exatamente o alvo. Mantenha a comida como está e não mexa.';}
-  else{bg='#e6efff';col='#2f6bff';icon='🔵';ttl='Praticamente parado';act=(arr.length>=3?'Já faz algumas semanas assim. Suba ~150 a 200 kcal em carbo (arroz ou fruta) e observe.':'Segure mais 1 a 2 semanas antes de mexer na comida.');}
+  else if(!isNaN(dC)&&dC>=1.0){bg='#2a1416';col='#ff8a86';icon='🔴';ttl='Cintura subindo com o peso parado';act='Não suba a comida. Provável água, intestino ou medida; segure e remeça na próxima semana. Se persistir 2 semanas, tire ~150 kcal.';}
+  else if(!isNaN(dP)&&dP>=0.3){bg='#122619';col='#6fd69a';icon='🟢';ttl='Só o peso subiu, cintura segurando';act='É exatamente o alvo. Mantenha a comida como está e não mexa.';}
+  else{bg='#1b2a4a';col='#2f6bff';icon='🔵';ttl='Praticamente parado';act=(arr.length>=3?'Já faz algumas semanas assim. Suba ~150 a 200 kcal em carbo (arroz ou fruta) e observe.':'Segure mais 1 a 2 semanas antes de mexer na comida.');}
   return '<div class="wk-verdict" style="background:'+bg+';color:'+col+'"><div class="vt">'+icon+' '+ttl+'</div>'+act+'<div style="font-size:11px;opacity:.75;margin-top:5px">Δ peso '+(isNaN(dP)?'—':br(dP)+' kg')+' · Δ cintura '+(isNaN(dC)?'—':br(dC)+' cm')+' ('+janela+')</div></div>';
 }
 /* ---------- backup / restaurar (histórico fica só no aparelho) ---------- */
