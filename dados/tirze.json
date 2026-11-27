@@ -1,70 +1,28 @@
 {
- "start": "2026-08-22",
- "end": "2026-11-30",
+ "start": "2026-11-30",
+ "end": "2027-02-28",
  "interval": 5,
  "doses": [
-  {
-   "from": "2026-08-22",
-   "mg": "7,5 mg"
-  },
-  {
-   "from": "2026-10-06",
-   "mg": "5 mg"
-  },
-  {
-   "from": "2026-11-18",
-   "mg": "2,5 mg"
-  }
+  {"from": "2026-11-30", "mg": "3,75 mg"},
+  {"from": "2026-12-01", "mg": "2,5 mg"}
  ],
- "dose": "TIRZE 5 mg",
- "head": "Tirzepatida · desmama · 5 mg até ~17/11, depois 2,5 mg",
- "peso": "92,9 kg",
- "cintura": "97 cm",
+ "dose": "TIRZE 2,5 mg",
+ "head": "Tirzepatida · desmama · 3,75 mg em 30/11, depois 2,5 mg: dez a cada 5 dias, jan a cada 7, fev a cada 10 · encerra em fev/27",
+ "peso": "95,3 kg",
+ "cintura": "99 cm",
  "meta": "17,6%",
  "escada": [
-  {
-   "fase": "Atual (5 mg)",
-   "kcal": "~2.100 base, adotado ~2.760",
-   "ativo": true
-  },
-  {
-   "fase": "Mês 1 sem 3-4",
-   "kcal": "~2.300 kcal"
-  },
-  {
-   "fase": "Mês 2",
-   "kcal": "~2.500 kcal"
-  },
-  {
-   "fase": "Mês 3",
-   "kcal": "~2.700 kcal"
-  },
-  {
-   "fase": "Mês 4+",
-   "kcal": "~2.800+ kcal"
-  }
+  {"fase": "Atual (2,5 mg)", "kcal": "~2.100 base, adotado ~2.760", "ativo": true},
+  {"fase": "Mês 1 sem 3-4", "kcal": "~2.300 kcal"},
+  {"fase": "Mês 2", "kcal": "~2.500 kcal"},
+  {"fase": "Mês 3", "kcal": "~2.700 kcal"},
+  {"fase": "Mês 4+", "kcal": "~2.800+ kcal"}
  ],
- "nota": "Desmama é escada calórica gradual. Dose desceu para 5 mg em 06/10 e fica 6 semanas (até ~17/11); depois 2,5 mg. Dieta reequilibrada (~2.760 kcal) acompanha a volta de cardio e intensidade.",
- "symptoms": [
-  [
-   "Náusea",
-   "🤢"
-  ],
-  [
-   "Refluxo",
-   "🔥"
-  ],
-  [
-   "Saciedade+",
-   "✅"
-  ],
-  [
-   "Fadiga",
-   "😴"
-  ],
-  [
-   "Dor abdominal",
-   "⚡"
-  ]
+ "nota": "Última etapa da desmama: 30/11 fecha o 3,75 mg (três doses). De dezembro em diante é 2,5 mg com o espaço abrindo mês a mês (5 → 7 → 10 dias) até encerrar no fim de fevereiro. Depois disso, fase de bulk sem GLP-1; no próximo cut, retomar com retatrutida, não tirzepatida.",
+ "symptoms": [["Náusea","🤢"],["Refluxo","🔥"],["Saciedade+","✅"],["Fadiga","😴"],["Dor abdominal","⚡"]],
+ "intervals": [
+  {"from": "2026-11-30", "interval": 5},
+  {"from": "2027-01-01", "interval": 7},
+  {"from": "2027-02-01", "interval": 10}
  ]
 }
