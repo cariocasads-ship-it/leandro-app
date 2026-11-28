@@ -1,0 +1,14 @@
+{
+  "name": "Carteira · Carioca Ads",
+  "short_name": "Carteira",
+  "description": "Painel do gestor: clientes, rotas e saúde das ações.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#4338ca",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
