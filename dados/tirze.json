@@ -1,5 +1,5 @@
 {
- "start": "2026-08-22",
+ "start": "2026-12-05",
  "end": "2027-01-01",
  "interval": 5,
  "doses": [
@@ -15,11 +15,17 @@
  "cintura": "102,5 cm",
  "meta": "17,6%",
  "escada": [
-  { "fase": "Agora (5 mg · mini-corte)", "kcal": "~2.250 kcal · até 01/01", "ativo": true },
-  { "fase": "01/01 (se bater a meta −3 kg)", "kcal": "desce p/ 3,75 mg · 2.760 manutenção" },
-  { "fase": "Depois", "kcal": "retoma desmama 3,75 → 2,5 mg" },
+  { "fase": "Atual (5 mg)", "kcal": "~2.760 base, adotado ~2.250", "ativo": true },
+  { "fase": "01/01 → 3,75 mg", "kcal": "volta à manutenção ~2.760" },
+  { "fase": "Depois · desmama", "kcal": "3,75 → 2,5 mg, escada calórica" },
   { "fase": "Saída", "kcal": "fora da tirze · corte futuro com retatrutida" }
  ],
- "nota": "05/12: dose SUBIU de 3,75 para 5 mg até 1º de janeiro, para cortar a fome e sustentar o mini-corte de ~2.250 kcal (volta de São Paulo a 99,5 kg / 102,5 cm, maior parte água). Se bater a meta de −3 kg no dia 1º, desce para 3,75 mg e retoma a desmama (escada calórica gradual rumo a 2,5 mg e saída). Risco em 5 mg + déficit: comer de menos sem sentir; comer por relógio e cravar ~195 g de proteína. Melhora a sensibilidade à insulina, joga a favor do corte.",
- "symptoms": [ ["Náusea", "🤢"], ["Refluxo", "🔥"], ["Saciedade+", "✅"], ["Fadiga", "😴"], ["Dor abdominal", "⚡"] ]
+ "nota": "05/12: dose SUBIU de 3,75 para 5 mg até 1º de janeiro, para cortar a fome e sustentar o mini-corte de ~2.250 kcal (volta de São Paulo a 99,5 kg / 102,5 cm, maior parte água). A contagem de aplicações recomeça em 05/12. Se bater a meta de −3 kg no dia 1º, desce para 3,75 mg e retoma a desmama (escada calórica gradual rumo a 2,5 mg e saída). Risco em 5 mg + déficit: comer de menos sem sentir; comer por relógio e cravar ~195 g de proteína. Melhora a sensibilidade à insulina, joga a favor do corte.",
+ "symptoms": [
+  [ "Náusea", "🤢" ],
+  [ "Refluxo", "🔥" ],
+  [ "Saciedade+", "✅" ],
+  [ "Fadiga", "😴" ],
+  [ "Dor abdominal", "⚡" ]
+ ]
 }
