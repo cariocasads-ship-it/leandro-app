@@ -1,28 +1,25 @@
 {
- "start": "2026-11-30",
- "end": "2027-02-28",
+ "start": "2026-08-22",
+ "end": "2027-01-01",
  "interval": 5,
  "doses": [
-  {"from": "2026-11-30", "mg": "3,75 mg"},
-  {"from": "2026-12-01", "mg": "2,5 mg"}
+  { "from": "2026-08-22", "mg": "7,5 mg" },
+  { "from": "2026-10-06", "mg": "5 mg" },
+  { "from": "2026-11-18", "mg": "2,5 mg" },
+  { "from": "2026-11-21", "mg": "3,75 mg" },
+  { "from": "2026-12-05", "mg": "5 mg" }
  ],
- "dose": "TIRZE 2,5 mg",
- "head": "Tirzepatida · desmama · 3,75 mg em 30/11, depois 2,5 mg: dez a cada 5 dias, jan a cada 7, fev a cada 10 · encerra em fev/27",
- "peso": "95,3 kg",
- "cintura": "99 cm",
+ "dose": "TIRZE 5 mg",
+ "head": "Tirzepatida · 5 mg até 01/01 (segura a fome no mini-corte), depois 3,75 e retoma a desmama",
+ "peso": "99,5 kg",
+ "cintura": "102,5 cm",
  "meta": "17,6%",
  "escada": [
-  {"fase": "Atual (2,5 mg)", "kcal": "~2.100 base, adotado ~2.760", "ativo": true},
-  {"fase": "Mês 1 sem 3-4", "kcal": "~2.300 kcal"},
-  {"fase": "Mês 2", "kcal": "~2.500 kcal"},
-  {"fase": "Mês 3", "kcal": "~2.700 kcal"},
-  {"fase": "Mês 4+", "kcal": "~2.800+ kcal"}
+  { "fase": "Agora (5 mg · mini-corte)", "kcal": "~2.250 kcal · até 01/01", "ativo": true },
+  { "fase": "01/01 (se bater a meta −3 kg)", "kcal": "desce p/ 3,75 mg · 2.760 manutenção" },
+  { "fase": "Depois", "kcal": "retoma desmama 3,75 → 2,5 mg" },
+  { "fase": "Saída", "kcal": "fora da tirze · corte futuro com retatrutida" }
  ],
- "nota": "Última etapa da desmama: 30/11 fecha o 3,75 mg (três doses). De dezembro em diante é 2,5 mg com o espaço abrindo mês a mês (5 → 7 → 10 dias) até encerrar no fim de fevereiro. Depois disso, fase de bulk sem GLP-1; no próximo cut, retomar com retatrutida, não tirzepatida.",
- "symptoms": [["Náusea","🤢"],["Refluxo","🔥"],["Saciedade+","✅"],["Fadiga","😴"],["Dor abdominal","⚡"]],
- "intervals": [
-  {"from": "2026-11-30", "interval": 5},
-  {"from": "2027-01-01", "interval": 7},
-  {"from": "2027-02-01", "interval": 10}
- ]
+ "nota": "05/12: dose SUBIU de 3,75 para 5 mg até 1º de janeiro, para cortar a fome e sustentar o mini-corte de ~2.250 kcal (volta de São Paulo a 99,5 kg / 102,5 cm, maior parte água). Se bater a meta de −3 kg no dia 1º, desce para 3,75 mg e retoma a desmama (escada calórica gradual rumo a 2,5 mg e saída). Risco em 5 mg + déficit: comer de menos sem sentir; comer por relógio e cravar ~195 g de proteína. Melhora a sensibilidade à insulina, joga a favor do corte.",
+ "symptoms": [ ["Náusea", "🤢"], ["Refluxo", "🔥"], ["Saciedade+", "✅"], ["Fadiga", "😴"], ["Dor abdominal", "⚡"] ]
 }
