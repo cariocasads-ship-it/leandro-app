@@ -1,13 +1,13 @@
 {
- "versao": "travessia 21/11 a 05/12 (tirze 3,75, sem fome)",
- "totais": { "c": 309, "p": 190, "g": 63, "kcalLabel": "~2.600" },
+ "versao": "mini-corte 05/12 a 01/01 (tirze 5 mg, déficit leve)",
+ "totais": { "c": 226, "p": 193, "g": 57, "kcalLabel": "~2.220" },
  "refeicoes": [
   {
    "th": "Pré-treino",
    "tm": "~05h",
    "items": [
     { "n": "1 banana média", "d": "glicose p/ iniciar o treino · P1 · C23 · G0 · 90 kcal" },
-    { "n": "15 g proteína de soja (1 scoop)", "d": "repõe parte da proteína do café que saiu · P12 · C2 · G1 · 62 kcal" }
+    { "n": "15 g proteína de soja (1 scoop)", "d": "repõe proteína · P12 · C2 · G1 · 62 kcal" }
    ],
    "mc": { "c": 25, "p": 13, "g": 1, "k": 152 }
   },
@@ -16,43 +16,42 @@
    "tm": "~08h",
    "items": [
     { "n": "Overnight 200 g", "d": "P25 · C40 · G4 · 300 kcal" },
-    { "n": "30 g amendoim (triturado ou pasta, por cima)", "d": "gordura boa e sabor · P7 · C5 · G14 · 174 kcal" },
-    { "n": "30 g proteína de soja", "d": "repõe a proteína do whey que saiu · P24 · C3 · G2 · 125 kcal" }
+    { "n": "30 g proteína de soja", "d": "trava a proteína da manhã · P24 · C3 · G2 · 125 kcal" },
+    { "n": "15 g amendoim (por cima)", "d": "reduzido de 30 g p/ enxugar gordura no corte · P4 · C2 · G8 · 90 kcal" }
    ],
-   "mc": { "c": 48, "p": 56, "g": 20, "k": 599 }
+   "mc": { "c": 45, "p": 53, "g": 14, "k": 515 }
   },
   {
    "th": "Almoço",
    "tm": "~12h",
    "items": [
-    { "n": "300 g arroz branco", "d": "P7 · C84 · G1 · 390 kcal" },
-    { "n": "150 g frango (peito, air fryer)", "d": "P46 · C0 · G5 · 248 kcal" },
+    { "n": "200 g arroz branco", "d": "corte: era 300 g · P5 · C56 · G1 · 260 kcal" },
+    { "n": "170 g frango (peito, air fryer)", "d": "subiu de 150 g p/ segurar proteína no déficit · P52 · C0 · G6 · 281 kcal" },
     { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" },
     { "n": "5 g azeite", "d": "dose mínima pelo HDL · P0 · C0 · G5 · 45 kcal" }
    ],
-   "mc": { "c": 98, "p": 56, "g": 11, "k": 753 }
+   "mc": { "c": 70, "p": 60, "g": 12, "k": 656 }
   },
   {
    "th": "Merenda da tarde",
    "tm": "~15h",
    "items": [
     { "n": "200 g açaí (polpa) com adoçante", "d": "P2 · C13 · G8 · 125 kcal" },
-    { "n": "25 g amendoim torrado", "d": "por cima do açaí · P6 · C4 · G12 · 145 kcal" },
-    { "n": "1 banana média", "d": "P1 · C23 · G0 · 90 kcal" }
+    { "n": "20 g amendoim torrado", "d": "por cima do açaí · P5 · C3 · G10 · 116 kcal" }
    ],
-   "mc": { "c": 40, "p": 9, "g": 20, "k": 360 }
+   "mc": { "c": 16, "p": 7, "g": 18, "k": 241 }
   },
   {
    "th": "Jantar",
    "tm": "~20h",
    "items": [
-    { "n": "300 g arroz branco", "d": "P7 · C84 · G1 · 390 kcal" },
-    { "n": "150 g frango (peito, air fryer)", "d": "P46 · C0 · G5 · 248 kcal" },
+    { "n": "200 g arroz branco", "d": "corte: era 300 g · P5 · C56 · G1 · 260 kcal" },
+    { "n": "170 g frango (peito, air fryer)", "d": "P52 · C0 · G6 · 281 kcal" },
     { "n": "200 g legumes", "d": "P3 · C14 · G0 · 70 kcal" },
     { "n": "5 g azeite", "d": "dose mínima pelo HDL · P0 · C0 · G5 · 45 kcal" }
    ],
-   "mc": { "c": 98, "p": 56, "g": 11, "k": 753 }
+   "mc": { "c": 70, "p": 60, "g": 12, "k": 656 }
   }
  ],
- "nota": "FASE DE TRAVESSIA (21/11 a ~05/12). A tirzepatida subiu para 3,75 mg e cortou a fome, então saíram o café (3 ovos + pão) e o shake pré-cardio (2 whey); a proteína foi reposta com soja (15 g no pré-treino, 30 g no overnight), mantendo ~190 g (~2 g/kg). Fica em ~2.600 kcal, um degrau abaixo da manutenção (~2.760): não é bulk nem déficit agressivo. Objetivo do período é segurar massa e deixar a água do Dianabol (encerrado 20/11) drenar, não construir. Viagem a São Paulo de 30/11 a 04/12 sem treino, dieta ou hormônio. Dieta-alvo de RETOMADA (quando a fome voltar, após descer a tirze) é a de ~3.090 kcal. Fita e peso: não decidir nada até ~05/12; a série limpa recomeça na volta da viagem."
+ "nota": "MINI-CORTE 05/12 a 01/01. Déficit leve de ~540 kcal sobre a manutenção sem cardio (~2.760). Meta: −3 kg de balança até 1º de janeiro, a maior parte sendo a água trazida de São Paulo (95,1→99,5 kg em 2 semanas é retenção, não gordura). O corte saiu do carbo: arroz 300→200 g no almoço e no jantar e a banana da merenda fora; proteína mantida alta (~193 g, ~2 g/kg) com frango subindo de 150 p/ 170 g, e gordura só insaturada. Tirzepatida travada em 5 mg até 01/01 p/ cortar a fome: com ela ativa, comer por relógio e cravar a proteína mesmo sem apetite é a regra, senão o risco vira comer de menos e perder massa. Não ler a balança nos primeiros 3 a 5 dias (água saindo); régua real só depois de ~7 dias. Se bater a meta no dia 1º, tirze desce p/ 3,75 e retoma a desmama; manutenção pós-corte = 2.760."
 }
