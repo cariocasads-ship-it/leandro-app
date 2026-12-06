@@ -1,6 +1,6 @@
 {
- "versao": "mini-corte 05/12 a 01/01 (tirze 5 mg, déficit leve)",
- "totais": { "c": 226, "p": 193, "g": 57, "kcalLabel": "~2.220" },
+ "versao": "mini-corte 05/12 a 01/01 (ovos + whey, ~2.210 kcal)",
+ "totais": { "c": 231, "p": 198, "g": 52, "kcalLabel": "~2.210" },
  "refeicoes": [
   {
    "th": "Pré-treino",
@@ -15,18 +15,18 @@
    "th": "Pós-treino",
    "tm": "~08h",
    "items": [
-    { "n": "Overnight 200 g", "d": "P25 · C40 · G4 · 300 kcal" },
-    { "n": "30 g proteína de soja", "d": "trava a proteína da manhã · P24 · C3 · G2 · 125 kcal" },
-    { "n": "15 g amendoim (por cima)", "d": "reduzido de 30 g p/ enxugar gordura no corte · P4 · C2 · G8 · 90 kcal" }
+    { "n": "5 ovos (2 inteiros + 3 claras)", "d": "proteína completa, entrou no lugar do overnight · P23 · C1 · G10 · 190 kcal" },
+    { "n": "2 fatias de pão de forma", "d": "carbo da manhã · P5 · C25 · G2 · 135 kcal" },
+    { "n": "15 g amendoim (por cima)", "d": "gordura boa · P4 · C2 · G8 · 90 kcal" }
    ],
-   "mc": { "c": 45, "p": 53, "g": 14, "k": 515 }
+   "mc": { "c": 28, "p": 32, "g": 20, "k": 415 }
   },
   {
    "th": "Almoço",
    "tm": "~12h",
    "items": [
     { "n": "200 g arroz branco", "d": "corte: era 300 g · P5 · C56 · G1 · 260 kcal" },
-    { "n": "170 g frango (peito, air fryer)", "d": "subiu de 150 g p/ segurar proteína no déficit · P52 · C0 · G6 · 281 kcal" },
+    { "n": "170 g frango (peito, air fryer)", "d": "segura a proteína no déficit · P52 · C0 · G6 · 281 kcal" },
     { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" },
     { "n": "5 g azeite", "d": "dose mínima pelo HDL · P0 · C0 · G5 · 45 kcal" }
    ],
@@ -36,10 +36,11 @@
    "th": "Merenda da tarde",
    "tm": "~15h",
    "items": [
-    { "n": "200 g açaí (polpa) com adoçante", "d": "P2 · C13 · G8 · 125 kcal" },
-    { "n": "20 g amendoim torrado", "d": "por cima do açaí · P5 · C3 · G10 · 116 kcal" }
+    { "n": "1 scoop de whey", "d": "proteína rápida, entrou no lugar do açaí · P24 · C3 · G2 · 120 kcal" },
+    { "n": "100 g de banana", "d": "P1 · C23 · G0 · 90 kcal" },
+    { "n": "250 ml de leite semidesnatado", "d": "semi pela gordura saturada / HDL · P8 · C12 · G5 · 120 kcal" }
    ],
-   "mc": { "c": 16, "p": 7, "g": 18, "k": 241 }
+   "mc": { "c": 38, "p": 33, "g": 7, "k": 330 }
   },
   {
    "th": "Jantar",
@@ -53,5 +54,5 @@
    "mc": { "c": 70, "p": 60, "g": 12, "k": 656 }
   }
  ],
- "nota": "MINI-CORTE 05/12 a 01/01. Déficit leve de ~540 kcal sobre a manutenção sem cardio (~2.760). Meta: −3 kg de balança até 1º de janeiro, a maior parte sendo a água trazida de São Paulo (95,1→99,5 kg em 2 semanas é retenção, não gordura). O corte saiu do carbo: arroz 300→200 g no almoço e no jantar e a banana da merenda fora; proteína mantida alta (~193 g, ~2 g/kg) com frango subindo de 150 p/ 170 g, e gordura só insaturada. Tirzepatida travada em 5 mg até 01/01 p/ cortar a fome: com ela ativa, comer por relógio e cravar a proteína mesmo sem apetite é a regra, senão o risco vira comer de menos e perder massa. Não ler a balança nos primeiros 3 a 5 dias (água saindo); régua real só depois de ~7 dias. Se bater a meta no dia 1º, tirze desce p/ 3,75 e retoma a desmama; manutenção pós-corte = 2.760."
+ "nota": "MINI-CORTE 05/12 a 01/01. Déficit leve (~550 kcal abaixo da manutenção de ~2.760), alvo ~2.210 kcal e proteína alta (~198 g, ~2 g/kg). Troca de 06/12: no pós-treino o overnight saiu e entraram 5 ovos (2 gemas + 3 claras) + 2 fatias de pão, e a soja saiu porque os ovos já repõem a proteína; na merenda o açaí saiu e entrou shake de 1 scoop de whey + 100 g de banana + 250 ml de leite semidesnatado (semi pelo HDL baixo e a rosuvastatina). Mesmo patamar calórico da versão anterior, com mais saciedade. Tirzepatida em 5 mg até 01/01 cortando a fome: comer por relógio e cravar a proteína mesmo sem apetite. Não ler a balança nos primeiros 3 a 5 dias (água de São Paulo saindo); régua real só depois de ~7 dias. Meta −3 kg até 1º; se bater, tirze desce p/ 3,75 e retoma a desmama; manutenção pós-corte = 2.760."
 }
