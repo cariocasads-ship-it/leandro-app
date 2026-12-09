@@ -1,6 +1,6 @@
 {
  "start": "2026-12-05",
- "end": "2027-01-17",
+ "end": "2027-03-01",
  "interval": 5,
  "doses": [
   { "from": "2026-08-22", "mg": "7,5 mg" },
@@ -10,17 +10,17 @@
   { "from": "2026-12-05", "mg": "5 mg" }
  ],
  "dose": "TIRZE 5 mg",
- "head": "Tirzepatida · 5 mg até 17/01 (segura a fome no corte), depois 3,75 e retoma a desmama",
+ "head": "Tirzepatida · 5 mg travada enquanto durar o corte (alvo = cintura 97 cm, sem data fixa); depois, 3,75 e desmama",
  "peso": "99,5 kg",
  "cintura": "102,5 cm",
  "meta": "17,6% (out)",
  "escada": [
   { "fase": "Atual (5 mg)", "kcal": "~2.760 base, adotado ~2.210", "ativo": true },
-  { "fase": "17/01 → 3,75 mg", "kcal": "volta à manutenção ~2.760" },
+  { "fase": "Fim do corte → 3,75 mg", "kcal": "só quando a cintura bater 97; depois manutenção ~2.760" },
   { "fase": "Depois · desmama", "kcal": "3,75 → 2,5 mg, escada calórica" },
   { "fase": "Saída", "kcal": "fora da tirze · corte futuro com retatrutida" }
  ],
- "nota": "05/12: dose SUBIU de 3,75 para 5 mg, travada até 17/01, para cortar a fome e sustentar o corte de ~2.210 kcal (volta de São Paulo a 99,5 kg / 102,5 cm, maior parte água). A contagem de aplicações recomeça em 05/12, intervalo de 5 dias. Bioimpedância nova marcada para 18/01: fecha o corte com o percentual de gordura real. O 17,6% é de 07/10 (peso 93,4 kg) e não vale mais. Se bater a meta de −3 kg até 17/01, desce para 3,75 mg e retoma a desmama (escada calórica rumo a 2,5 mg e saída). Risco em 5 mg + déficit: comer de menos sem sentir; comer por relógio e cravar ~195 g de proteína. Melhora a sensibilidade à insulina, joga a favor do corte.",
+ "nota": "09/12: o corte virou ABERTO, ancorado na cintura. Alvo: cintura de volta a 97 cm (depois, se seguir, rumo aos ~91,5 ideais), sem data fixa, nem que leve mais tempo, pra então subir num book limpo. A tirze fica travada em 5 mg enquanto durar o corte (não baixa mais em 17/01); a desmama (3,75 → 2,5 e saída) só começa quando a cintura bater a meta. A bioimpedância de 18/01 é leitura de progresso, não fim. O 17,6% de gordura é de 07/10 (93,4 kg) e não vale mais. Retatrutida considerada e descartada por agora: é a ferramenta do corte agressivo, substitui a tirze (não soma) e tende a levar mais músculo; fica guardada pra uma fase final mais rápida, se houver. Risco em 5 mg + déficit: comer de menos sem sentir; comer por relógio e cravar ~195 g de proteína. Atenção: nada de diurético pra tirar água; com o hematócrito alto (53,4) secar concentra o sangue e sobe o risco, hidratar é o certo.",
  "symptoms": [
   [ "Náusea", "🤢" ],
   [ "Refluxo", "🔥" ],
