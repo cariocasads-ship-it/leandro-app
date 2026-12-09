@@ -1,6 +1,6 @@
 {
  "start": "2026-12-05",
- "end": "2027-01-01",
+ "end": "2027-01-17",
  "interval": 5,
  "doses": [
   { "from": "2026-08-22", "mg": "7,5 mg" },
@@ -10,17 +10,17 @@
   { "from": "2026-12-05", "mg": "5 mg" }
  ],
  "dose": "TIRZE 5 mg",
- "head": "Tirzepatida · 5 mg até 01/01 (segura a fome no mini-corte), depois 3,75 e retoma a desmama",
+ "head": "Tirzepatida · 5 mg até 17/01 (segura a fome no corte), depois 3,75 e retoma a desmama",
  "peso": "99,5 kg",
  "cintura": "102,5 cm",
  "meta": "17,6% (out)",
  "escada": [
-  { "fase": "Atual (5 mg)", "kcal": "~2.760 base, adotado ~2.250", "ativo": true },
-  { "fase": "01/01 → 3,75 mg", "kcal": "volta à manutenção ~2.760" },
+  { "fase": "Atual (5 mg)", "kcal": "~2.760 base, adotado ~2.210", "ativo": true },
+  { "fase": "17/01 → 3,75 mg", "kcal": "volta à manutenção ~2.760" },
   { "fase": "Depois · desmama", "kcal": "3,75 → 2,5 mg, escada calórica" },
   { "fase": "Saída", "kcal": "fora da tirze · corte futuro com retatrutida" }
  ],
- "nota": "05/12: dose SUBIU de 3,75 para 5 mg até 1º de janeiro, para cortar a fome e sustentar o mini-corte de ~2.250 kcal (volta de São Paulo a 99,5 kg / 102,5 cm, maior parte água). A contagem de aplicações recomeça em 05/12. Gordura 17,6% é a bioimpedância de 07/10 (peso 93,4 kg); está datada porque não vale mais com 99,5 kg, reavaliar com nova bioimpedância. Se bater a meta de −3 kg no dia 1º, desce para 3,75 mg e retoma a desmama (escada calórica gradual rumo a 2,5 mg e saída). Risco em 5 mg + déficit: comer de menos sem sentir; comer por relógio e cravar ~195 g de proteína. Melhora a sensibilidade à insulina, joga a favor do corte.",
+ "nota": "05/12: dose SUBIU de 3,75 para 5 mg, travada até 17/01, para cortar a fome e sustentar o corte de ~2.210 kcal (volta de São Paulo a 99,5 kg / 102,5 cm, maior parte água). A contagem de aplicações recomeça em 05/12, intervalo de 5 dias. Bioimpedância nova marcada para 18/01: fecha o corte com o percentual de gordura real. O 17,6% é de 07/10 (peso 93,4 kg) e não vale mais. Se bater a meta de −3 kg até 17/01, desce para 3,75 mg e retoma a desmama (escada calórica rumo a 2,5 mg e saída). Risco em 5 mg + déficit: comer de menos sem sentir; comer por relógio e cravar ~195 g de proteína. Melhora a sensibilidade à insulina, joga a favor do corte.",
  "symptoms": [
   [ "Náusea", "🤢" ],
   [ "Refluxo", "🔥" ],

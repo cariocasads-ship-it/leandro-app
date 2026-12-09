@@ -1,58 +1,95 @@
 {
- "versao": "mini-corte 05/12 a 01/01 (ovos + whey, ~2.210 kcal)",
- "totais": { "c": 231, "p": 198, "g": 52, "kcalLabel": "~2.210" },
- "refeicoes": [
+ "versao": "corte 09/12–17/01 · seletor",
+ "meta": { "kcal": 2210, "p": 195 },
+ "fixas": [
   {
    "th": "Pré-treino",
    "tm": "~05h",
    "items": [
     { "n": "1 banana média", "d": "glicose p/ iniciar o treino · P1 · C23 · G0 · 90 kcal" },
-    { "n": "15 g proteína de soja (1 scoop)", "d": "repõe proteína · P12 · C2 · G1 · 62 kcal" }
+    { "n": "1 scoop proteína de soja (15 g)", "d": "repõe proteína antes do treino · P12 · C2 · G1 · 62 kcal" }
    ],
    "mc": { "c": 25, "p": 13, "g": 1, "k": 152 }
-  },
-  {
-   "th": "Pós-treino",
-   "tm": "~08h",
-   "items": [
-    { "n": "5 ovos (2 inteiros + 3 claras)", "d": "proteína completa, entrou no lugar do overnight · P23 · C1 · G10 · 190 kcal" },
-    { "n": "2 fatias de pão de forma", "d": "carbo da manhã · P5 · C25 · G2 · 135 kcal" },
-    { "n": "15 g amendoim (por cima)", "d": "gordura boa · P4 · C2 · G8 · 90 kcal" }
-   ],
-   "mc": { "c": 28, "p": 32, "g": 20, "k": 415 }
   },
   {
    "th": "Almoço",
    "tm": "~12h",
    "items": [
-    { "n": "200 g arroz branco", "d": "corte: era 300 g · P5 · C56 · G1 · 260 kcal" },
-    { "n": "170 g frango (peito, air fryer)", "d": "segura a proteína no déficit · P52 · C0 · G6 · 281 kcal" },
-    { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" },
-    { "n": "5 g azeite", "d": "dose mínima pelo HDL · P0 · C0 · G5 · 45 kcal" }
+    { "n": "200 g arroz branco", "d": "porção do corte · P5 · C56 · G1 · 260 kcal" },
+    { "n": "170 g pernil suíno (magro, air fryer)", "d": "gordura aparente retirada; entrou no lugar do frango · P48 · C0 · G15 · 335 kcal" },
+    { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" }
    ],
-   "mc": { "c": 70, "p": 60, "g": 12, "k": 656 }
-  },
-  {
-   "th": "Merenda da tarde",
-   "tm": "~15h",
-   "items": [
-    { "n": "1 scoop de whey", "d": "proteína rápida, entrou no lugar do açaí · P24 · C3 · G2 · 120 kcal" },
-    { "n": "100 g de banana", "d": "P1 · C23 · G0 · 90 kcal" },
-    { "n": "250 ml de leite semidesnatado", "d": "semi pela gordura saturada / HDL · P8 · C12 · G5 · 120 kcal" }
-   ],
-   "mc": { "c": 38, "p": 33, "g": 7, "k": 330 }
+   "mc": { "c": 70, "p": 56, "g": 16, "k": 665 }
   },
   {
    "th": "Jantar",
    "tm": "~20h",
    "items": [
-    { "n": "200 g arroz branco", "d": "corte: era 300 g · P5 · C56 · G1 · 260 kcal" },
-    { "n": "170 g frango (peito, air fryer)", "d": "P52 · C0 · G6 · 281 kcal" },
-    { "n": "200 g legumes", "d": "P3 · C14 · G0 · 70 kcal" },
-    { "n": "5 g azeite", "d": "dose mínima pelo HDL · P0 · C0 · G5 · 45 kcal" }
+    { "n": "200 g arroz branco", "d": "porção do corte · P5 · C56 · G1 · 260 kcal" },
+    { "n": "170 g pernil suíno (magro, air fryer)", "d": "gordura aparente retirada · P48 · C0 · G15 · 335 kcal" },
+    { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" }
    ],
-   "mc": { "c": 70, "p": 60, "g": 12, "k": 656 }
+   "mc": { "c": 70, "p": 56, "g": 16, "k": 665 }
   }
  ],
- "nota": "MINI-CORTE 05/12 a 01/01. Déficit leve (~550 kcal abaixo da manutenção de ~2.760), alvo ~2.210 kcal e proteína alta (~198 g, ~2 g/kg). Troca de 06/12: no pós-treino o overnight saiu e entraram 5 ovos (2 gemas + 3 claras) + 2 fatias de pão, e a soja saiu porque os ovos já repõem a proteína; na merenda o açaí saiu e entrou shake de 1 scoop de whey + 100 g de banana + 250 ml de leite semidesnatado (semi pelo HDL baixo e a rosuvastatina). Mesmo patamar calórico da versão anterior, com mais saciedade. Tirzepatida em 5 mg até 01/01 cortando a fome: comer por relógio e cravar a proteína mesmo sem apetite. Não ler a balança nos primeiros 3 a 5 dias (água de São Paulo saindo); régua real só depois de ~7 dias. Meta −3 kg até 1º; se bater, tirze desce p/ 3,75 e retoma a desmama; manutenção pós-corte = 2.760."
+ "grupos": [
+  {
+   "id": "cafe",
+   "th": "Café da manhã",
+   "tm": "~08–09h",
+   "label": "escolher um",
+   "opcoes": [
+    {
+     "id": "overnight",
+     "rot": "Overnight",
+     "items": [
+      { "n": "200 g overnight", "d": "porção maior (aveia + leite + whey) · P25 · C40 · G4 · 300 kcal" },
+      { "n": "30 g amendoim", "d": "gordura boa, por cima · P7 · C5 · G14 · 174 kcal" },
+      { "n": "1 scoop proteína de soja (15 g)", "d": "reforço de proteína · P12 · C2 · G1 · 62 kcal" }
+     ],
+     "mc": { "c": 47, "p": 44, "g": 19, "k": 536 }
+    },
+    {
+     "id": "ovos",
+     "rot": "Pão com ovo",
+     "items": [
+      { "n": "3 ovos inteiros", "d": "proteína completa · P18 · C1 · G15 · 215 kcal" },
+      { "n": "2 fatias pão integral", "d": "carbo da manhã · P6 · C24 · G2 · 140 kcal" }
+     ],
+     "mc": { "c": 25, "p": 24, "g": 17, "k": 355 }
+    }
+   ]
+  },
+  {
+   "id": "tarde",
+   "th": "Tarde (depois do almoço)",
+   "tm": "~14–16h",
+   "label": "escolher uma",
+   "opcoes": [
+    {
+     "id": "acai",
+     "rot": "Açaí",
+     "items": [
+      { "n": "200 g polpa de açaí c/ adoçante", "d": "P2 · C13 · G8 · 125 kcal" },
+      { "n": "30 g proteína de soja (2 scoops)", "d": "segura a proteína da tarde · P24 · C4 · G2 · 124 kcal" },
+      { "n": "25 g amendoim torrado", "d": "por cima do açaí · P6 · C4 · G12 · 145 kcal" },
+      { "n": "1 banana", "d": "volume e carbo · P1 · C23 · G0 · 90 kcal" }
+     ],
+     "mc": { "c": 44, "p": 33, "g": 22, "k": 484 }
+    },
+    {
+     "id": "shake",
+     "rot": "Shake",
+     "items": [
+      { "n": "1 scoop whey", "d": "proteína rápida · P24 · C3 · G2 · 120 kcal" },
+      { "n": "1 banana", "d": "P1 · C23 · G0 · 90 kcal" },
+      { "n": "200 ml leite semidesnatado", "d": "semi pelo HDL / rosuvastatina · P6 · C10 · G4 · 100 kcal" }
+     ],
+     "mc": { "c": 36, "p": 31, "g": 6, "k": 310 }
+    }
+   ]
+  }
+ ],
+ "default": { "cafe": "ovos", "tarde": "shake" },
+ "nota": "CORTE até 17/01 (bioimpedância no dia 18). Alvo ~2.210 kcal, piso de proteína ~195 g. Fixas todo dia: pré-treino, almoço e jantar (pernil no lugar do frango, arroz em 200 g, sem azeite porque o pernil já traz gordura). Você escolhe UM café (overnight ou pão com ovo) e UMA opção da tarde (açaí ou shake); o total mostra o que você clicou e avisa se a proteína ficou abaixo do piso. A seleção zera a cada dia. Dia mais enxuto: pão com ovo + shake (~2.150). Dia pesado: overnight + açaí (~2.500, quase manutenção), use só como folga, não como regra. Overnight é o melhor pós-treino nos dias de treino puxado (whey + carbo repõem glicogênio e seguram o cortisol); pão com ovo nos dias leves, que a L-leucina das 08h cobre a leucina dos ovos. Com a tirze em 5 mg cortando a fome, o risco é faltar proteína: comer por relógio e fechar o piso mesmo sem apetite."
 }
