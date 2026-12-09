@@ -1,7 +1,7 @@
 {
  "versao": "corte 09/12–17/01 · seletor",
  "meta": { "kcal": 2210, "p": 195 },
- "fixas": [
+ "dia": [
   {
    "th": "Pré-treino",
    "tm": "~05h",
@@ -12,29 +12,7 @@
    "mc": { "c": 25, "p": 13, "g": 1, "k": 152 }
   },
   {
-   "th": "Almoço",
-   "tm": "~12h",
-   "items": [
-    { "n": "200 g arroz branco", "d": "porção do corte · P5 · C56 · G1 · 260 kcal" },
-    { "n": "170 g pernil suíno (magro, air fryer)", "d": "gordura aparente retirada; entrou no lugar do frango · P48 · C0 · G15 · 335 kcal" },
-    { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" }
-   ],
-   "mc": { "c": 70, "p": 56, "g": 16, "k": 665 }
-  },
-  {
-   "th": "Jantar",
-   "tm": "~20h",
-   "items": [
-    { "n": "200 g arroz branco", "d": "porção do corte · P5 · C56 · G1 · 260 kcal" },
-    { "n": "170 g pernil suíno (magro, air fryer)", "d": "gordura aparente retirada · P48 · C0 · G15 · 335 kcal" },
-    { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" }
-   ],
-   "mc": { "c": 70, "p": 56, "g": 16, "k": 665 }
-  }
- ],
- "grupos": [
-  {
-   "id": "cafe",
+   "grupo": "cafe",
    "th": "Café da manhã",
    "tm": "~08–09h",
    "label": "escolher um",
@@ -61,7 +39,17 @@
    ]
   },
   {
-   "id": "tarde",
+   "th": "Almoço",
+   "tm": "~12h",
+   "items": [
+    { "n": "200 g arroz branco", "d": "porção do corte · P5 · C56 · G1 · 260 kcal" },
+    { "n": "170 g pernil suíno (magro, air fryer)", "d": "gordura aparente retirada; entrou no lugar do frango · P48 · C0 · G15 · 335 kcal" },
+    { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" }
+   ],
+   "mc": { "c": 70, "p": 56, "g": 16, "k": 665 }
+  },
+  {
+   "grupo": "tarde",
    "th": "Tarde (depois do almoço)",
    "tm": "~14–16h",
    "label": "escolher uma",
@@ -88,8 +76,18 @@
      "mc": { "c": 36, "p": 31, "g": 6, "k": 310 }
     }
    ]
+  },
+  {
+   "th": "Jantar",
+   "tm": "~20h",
+   "items": [
+    { "n": "200 g arroz branco", "d": "porção do corte · P5 · C56 · G1 · 260 kcal" },
+    { "n": "170 g pernil suíno (magro, air fryer)", "d": "gordura aparente retirada · P48 · C0 · G15 · 335 kcal" },
+    { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" }
+   ],
+   "mc": { "c": 70, "p": 56, "g": 16, "k": 665 }
   }
  ],
  "default": { "cafe": "ovos", "tarde": "shake" },
- "nota": "CORTE até 17/01 (bioimpedância no dia 18). Alvo ~2.210 kcal, piso de proteína ~195 g. Fixas todo dia: pré-treino, almoço e jantar (pernil no lugar do frango, arroz em 200 g, sem azeite porque o pernil já traz gordura). Você escolhe UM café (overnight ou pão com ovo) e UMA opção da tarde (açaí ou shake); o total mostra o que você clicou e avisa se a proteína ficou abaixo do piso. A seleção zera a cada dia. Dia mais enxuto: pão com ovo + shake (~2.150). Dia pesado: overnight + açaí (~2.500, quase manutenção), use só como folga, não como regra. Overnight é o melhor pós-treino nos dias de treino puxado (whey + carbo repõem glicogênio e seguram o cortisol); pão com ovo nos dias leves, que a L-leucina das 08h cobre a leucina dos ovos. Com a tirze em 5 mg cortando a fome, o risco é faltar proteína: comer por relógio e fechar o piso mesmo sem apetite."
+ "nota": "CORTE até 17/01 (bioimpedância no dia 18). Alvo ~2.210 kcal, piso de proteína ~195 g. Ordem do dia: pré-treino (fixo), café (overnight ou pão com ovo), almoço (fixo), tarde (açaí ou shake), jantar (fixo). Fixas com pernil no lugar do frango, arroz em 200 g, sem azeite (o pernil já traz gordura). Você escolhe UM café e UMA opção da tarde; o total mostra o que você clicou e avisa se a proteína ficou abaixo do piso. A seleção zera a cada dia. Dia mais enxuto: pão com ovo + shake (~2.150). Dia pesado: overnight + açaí (~2.500, quase manutenção), use só como folga. Overnight é o melhor pós-treino nos dias de treino puxado (whey + carbo repõem glicogênio e seguram o cortisol); pão com ovo nos dias leves, que a L-leucina das 08h cobre a leucina dos ovos. Com a tirze em 5 mg cortando a fome, o risco é faltar proteína: comer por relógio e fechar o piso mesmo sem apetite."
 }
