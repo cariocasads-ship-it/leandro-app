@@ -90,6 +90,15 @@
   .totals .row{display:flex;justify-content:space-around;text-align:center}
   .totals .row .k{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
   .totals .row .v{font-size:20px;font-weight:800;margin-top:2px}
+  #diet-metaline{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center;margin:-4px 2px 12px}
+  .grphd{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;margin:16px 2px 6px;display:flex;align-items:center;gap:8px}
+  .grphd .tm{color:var(--muted2)}
+  .grphd .grpick{margin-left:auto;color:var(--blue);background:#13203a;border:1px solid #233355;border-radius:20px;padding:2px 10px;font-size:10px}
+  .card.opt{cursor:pointer;opacity:.6;border:1px solid transparent;transition:opacity .15s,border-color .15s}
+  .card.opt .th{display:flex;align-items:center;gap:8px}
+  .card.opt .opttag{margin-left:auto;font-size:10px;color:var(--muted2);font-family:var(--mono);font-weight:600}
+  .card.opt.sel{opacity:1;border:1px solid var(--green);box-shadow:0 0 0 1px var(--green) inset}
+  .card.opt.sel .opttag{color:var(--green)}
   .now-badge{display:inline-flex;align-items:center;gap:6px;background:#1b2a4a;color:var(--blue);font-weight:700;
     font-size:12px;padding:5px 11px;border-radius:20px;font-family:var(--mono)}
   .todo{display:flex;align-items:center;gap:10px}
@@ -267,6 +276,7 @@
     <div><div class="k">GORD</div><div class="v val-orange" id="tot-g"></div></div>
     <div><div class="k">KCAL</div><div class="v val-purple" id="tot-k"></div></div>
   </div></div>
+  <div id="diet-metaline"></div>
   <div id="diet-list"></div>
   <div class="note" id="diet-nota"></div>
 </div></div>
@@ -445,22 +455,57 @@ function renderCiclo(){
   document.getElementById('cy-entries').innerHTML=h;
 }
 
-/* ---------- DIETA ---------- */
+/* ---------- DIETA (seletor por refeição) ---------- */
+function thou(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function dietFixas(){return D.dieta.fixas||D.dieta.refeicoes||[];}
+function dietGrupos(){return D.dieta.grupos||[];}
+function dietSel(){
+  var s=get('dieta_sel'), tk=key(today0()), def=D.dieta.default||{};
+  if(s.d!==tk){s={d:tk}; dietGrupos().forEach(function(g){s[g.id]=def[g.id]||(g.opcoes[0]&&g.opcoes[0].id);});}
+  return s;
+}
+function pickDiet(g,o){var s=dietSel();s[g]=o;s.d=key(today0());set('dieta_sel',s);renderDieta();renderInicio();}
+function selMeals(){
+  var s=dietSel(), out=dietFixas().slice();
+  dietGrupos().forEach(function(g){
+    var pick=null; g.opcoes.forEach(function(op){if(op.id===s[g.id])pick=op;});
+    out.push(pick||g.opcoes[0]);
+  });
+  return out;
+}
 function dietTotals(){
-  var t=D.dieta.refeicoes.reduce(function(a,m){return {c:a.c+m.mc.c,p:a.p+m.mc.p,g:a.g+m.mc.g,k:a.k+m.mc.k}},{c:0,p:0,g:0,k:0});
-  t.kLabel=String(Math.round(t.k/10)*10).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  var t=selMeals().reduce(function(a,m){return {c:a.c+m.mc.c,p:a.p+m.mc.p,g:a.g+m.mc.g,k:a.k+m.mc.k}},{c:0,p:0,g:0,k:0});
+  t.kLabel=thou(Math.round(t.k/10)*10);
   return t;
 }
+function dietMealCard(m,sel,on,oc){
+  var head=m.th||m.rot||'', tm=m.tm?'<span class="tm">'+m.tm+'</span>':'';
+  var tag=sel?'<span class="opttag">'+(on?'✓ no dia':'tocar')+'</span>':'';
+  var cls='card'+(sel?' opt'+(on?' sel':''):''), onc=oc?' onclick="'+oc+'"':'';
+  var h='<div class="'+cls+'"'+onc+'><div class="blk"><div class="th">'+head+tm+tag+'</div>';
+  m.items.forEach(function(it){h+='<div class="li"><span class="bullet" style="background:var(--green)"></span><div><div class="n">'+it.n+'</div><div class="d">'+it.d+'</div></div></div>';});
+  h+='</div><div class="macrorow"><span class="mc c">C '+m.mc.c+'g</span><span class="mc p">P '+m.mc.p+'g</span><span class="mc g">G '+m.mc.g+'g</span><span class="mc k">'+m.mc.k+' kcal</span></div></div>';
+  return h;
+}
 function renderDieta(){
-  var t=dietTotals();
+  var t=dietTotals(), meta=D.dieta.meta||{}, s=dietSel();
   document.getElementById('tot-c').textContent=t.c+' g';
   document.getElementById('tot-p').textContent=t.p+' g';
   document.getElementById('tot-g').textContent=t.g+' g';
   document.getElementById('tot-k').textContent='~'+t.kLabel;
-  var h=''; D.dieta.refeicoes.forEach(function(m){
-    h+='<div class="card"><div class="blk"><div class="th">'+m.th+'<span class="tm">'+m.tm+'</span></div>';
-    m.items.forEach(function(it){h+='<div class="li"><span class="bullet" style="background:var(--green)"></span><div><div class="n">'+it.n+'</div><div class="d">'+it.d+'</div></div></div>';});
-    h+='</div><div class="macrorow"><span class="mc c">C '+m.mc.c+'g</span><span class="mc p">P '+m.mc.p+'g</span><span class="mc g">G '+m.mc.g+'g</span><span class="mc k">'+m.mc.k+' kcal</span></div></div>';
+  var pEl=document.getElementById('tot-p');
+  if(meta.p){pEl.style.color=t.p>=meta.p?'var(--green)':'var(--orange)';}
+  var ml=document.getElementById('diet-metaline');
+  if(ml){
+    var base='Dia que você marcou'+(meta.kcal?' · meta ~'+thou(meta.kcal)+' kcal':'')+(meta.p?' · piso '+meta.p+' g P':'');
+    if(meta.p&&t.p<meta.p)base+=' · <span style="color:var(--orange)">faltam '+(meta.p-t.p)+' g de proteína</span>';
+    else if(meta.p)base+=' · <span style="color:var(--green)">proteína ok</span>';
+    ml.innerHTML=base;
+  }
+  var h=''; dietFixas().forEach(function(m){h+=dietMealCard(m,false,false,null);});
+  dietGrupos().forEach(function(g){
+    h+='<div class="grphd">'+g.th+(g.tm?'<span class="tm">'+g.tm+'</span>':'')+'<span class="grpick">'+(g.label||'escolher')+'</span></div>';
+    g.opcoes.forEach(function(op){h+=dietMealCard(op,true,s[g.id]===op.id,"pickDiet('"+g.id+"','"+op.id+"')");});
   });
   document.getElementById('diet-list').innerHTML=h;
   document.getElementById('diet-nota').textContent=D.dieta.nota||'';
