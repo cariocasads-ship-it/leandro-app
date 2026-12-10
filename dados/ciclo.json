@@ -1,50 +1,50 @@
 {
- "start": "2026-10-11",
+ "start": "2026-12-13",
  "weeks": 12,
  "weekdays": [0, 2, 4],
  "time": "Noite",
  "initial": {
-  "peso": "92,9 kg",
-  "cintura": "97 cm"
+  "peso": "96,1 kg",
+  "cintura": "102 cm"
  },
  "compounds": [
   {
    "nm": "Enantato de Testo",
-   "sub": "Testosterona · ~100 mg",
-   "amt": "0,4",
+   "sub": "Testosterona · ~83 mg",
+   "amt": "0,33",
    "unit": "ml",
    "freq": "3x",
-   "total": "1,2 ml",
-   "mg": "300",
+   "total": "1,0 ml",
+   "mg": "250",
    "color": "blue"
   },
   {
-   "nm": "Deca",
-   "sub": "Nandrolona · ~100 mg",
-   "amt": "0,5",
+   "nm": "Trembolona",
+   "sub": "Acetato · ~33 mg",
+   "amt": "0,33",
    "unit": "ml",
    "freq": "3x",
-   "total": "1,5 ml",
-   "mg": "300",
-   "color": "green"
+   "total": "1,0 ml",
+   "mg": "100",
+   "color": "orange"
   },
   {
-   "nm": "Trembolona",
-   "sub": "Acetato · ~50 mg",
+   "nm": "Masteron",
+   "sub": "Drostanolona · ~50 mg",
    "amt": "0,5",
    "unit": "ml",
    "freq": "3x",
    "total": "1,5 ml",
    "mg": "150",
-   "color": "orange"
+   "color": "green"
   }
  ],
- "doseLine": "Enantato 0,4 + Deca 0,5 + Trembo 0,5 ml (noite) · Dom/Ter/Qui · sem orais (Dianabol encerrado em 20/11)",
+ "doseLine": "Enantato 0,33 + Trembo 0,33 + Masteron 0,5 ml (noite) · Dom/Ter/Qui · sem Deca, sem orais · ~500 mg/sem (corte)",
  "doseChange": {
-  "date": "2026-11-20",
+  "date": "2026-12-13",
   "dir": "down",
-  "before": "Injetáveis + Dianabol 30 mg/dia (oral, pré-treino)",
-  "after": "Só injetáveis: Enantato 0,4 + Deca 0,5 + Trembo 0,5 ml (~750 mg/sem)"
+  "before": "Enantato 0,4 + Deca 0,5 + Trembo 0,5 ml (~750 mg/sem)",
+  "after": "Corte: Enantato 0,33 + Trembo 0,33 + Masteron 0,5 ml, sem Deca (~500 mg/sem)"
  },
  "doseChanges": [
   {
@@ -70,9 +70,15 @@
    "dir": "down",
    "before": "Injetáveis + Dianabol 30 mg/dia (oral)",
    "after": "Só injetáveis: Enantato 0,4 + Deca 0,5 + Trembo 0,5 ml"
+  },
+  {
+   "date": "2026-12-13",
+   "dir": "down",
+   "before": "Enantato 0,4 + Deca 0,5 + Trembo 0,5 ml (~750 mg/sem)",
+   "after": "Corte: Enantato 0,33 + Trembo 0,33 + Masteron 0,5 ml, sem Deca (~500 mg/sem)"
   }
  ],
- "risco": "<b>Ciclo iniciado em 11/10.</b> Enantato 0,4 ml + Deca 0,5 ml + Trembolona 0,5 ml, 3x por semana (dom, ter, qui, à noite), ~750 mg/sem injetável. <b>Dianabol encerrado em 20/11</b> (rodou de 01 a 20/11; saída antecipada, o previsto era 30/11). A água e o sódio que ele segurava drenam em 1 a 2 semanas: peso e cintura devem cair até o início de dezembro sem perda de músculo; não é murchar, é retenção saindo. Fita e espelho voltam a ser confiáveis por volta de 04 a 08/12; até lá, não reagir à cintura nem mexer em caloria. Pendências de exame: TGO/TGP, GGT, lipidograma, estradiol por LC-MS/MS e hematócrito (vinha 53-54%). HDL 31 e E2 108 seguem como pontos de atenção.",
+ "risco": "<b>Ciclo de corte iniciado em 13/12.</b> Enantato 0,33 ml + Trembolona 0,33 ml + Masteron 0,5 ml, 3x por semana (dom, ter, qui, à noite), ~500 mg/sem injetável. Saíram a Deca (retém água, é de bulking) e o Dianabol; o estanozolol foi descartado (fígado com TGP 91, reteste em 20/01 sem oral no meio). Com a testo mais baixa, sem Deca e com o Masteron, a água e o sódio drenam: peso e cintura podem cair na 1ª e 2ª semana sem perder músculo, é retenção saindo, não murchar. Se ainda estiver tomando anastrozol, suspender: testo menor + sem Deca + Masteron já puxam o estradiol pra baixo. As 12 semanas são ponto de reavaliação pela cintura, não prazo fixo (corte aberto). Manter hidratação e nada de diurético (hematócrito); reteste de fígado em 20/01.",
  "symptoms": [
   ["Retenção", "💧"],
   ["Pressão", "❤️"],
