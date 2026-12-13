@@ -166,6 +166,20 @@
     <div class="card"><span class="lbl">⚖️ Peso base</span><div class="big val-blue" id="ini-peso"></div></div>
     <div class="card"><span class="lbl">📏 Cintura base</span><div class="big val-blue" id="ini-cint"></div></div>
   </div>
+  <div class="card" id="prog-card" style="display:none">
+    <span class="lbl">🎯 Progresso do corte · alvo 90 kg</span>
+    <div style="margin-top:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="lbl">⚖️ Peso</span><span class="pct" id="prog-peso-pct" style="font-size:18px"></span></div>
+      <div class="track"><div class="fill" id="prog-peso-fill"></div></div>
+      <div class="weeks"><span id="prog-peso-ini"></span><span id="prog-peso-now" style="color:var(--green)"></span><span class="off" id="prog-peso-alvo"></span></div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="lbl">📏 Cintura</span><span class="pct" id="prog-cint-pct" style="font-size:18px"></span></div>
+      <div class="track"><div class="fill" id="prog-cint-fill"></div></div>
+      <div class="weeks"><span id="prog-cint-ini"></span><span id="prog-cint-now" style="color:var(--green)"></span><span class="off" id="prog-cint-alvo"></span></div>
+    </div>
+    <div class="note" id="prog-note" style="padding-top:10px"></div>
+  </div>
   <div class="card">
     <span class="lbl">📊 Leitura da semana</span>
     <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Jejum, de manhã, depois do banheiro. Decida pela tendência de 3 a 4 semanas, nunca por um dia.</div>
@@ -295,6 +309,8 @@
 /* =====================================================================
    ESQUELETO — não precisa editar. Os dados ficam em dados/*.json:
    dieta.json · suplementos.json · ciclo.json · tirze.json · inicio.json
+   Barra de progresso do corte lê inicio.corte {pesoStart,pesoAlvo,cintStart,cintAlvo}
+   e o último registro da Leitura da Semana (localStorage).
    ===================================================================== */
 const STORE='leandro_v3';
 const DAY=864e5, DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -370,6 +386,36 @@ function renderInicio(){
   document.getElementById('ini-diet-kcal').textContent='~'+t.kLabel+' kcal ('+D.dieta.versao+')';
   document.getElementById('ini-diet-macros').textContent=t.p+'g P · '+t.c+'g C · '+t.g+'g G';
   document.getElementById('ini-escada').innerHTML=escadaHTML(D.tirze.escada,'step');
+}
+
+/* ---------- PROGRESSO DO CORTE (lê inicio.corte + Leitura da Semana) ---------- */
+function progLastWeekly(){
+  var a=wkGet().slice().sort(function(x,y){return x.d<y.d?-1:1});
+  return a.length?a[a.length-1]:null;
+}
+function progBar(startV,alvoV,nowV,pfx,unit){
+  var span=startV-alvoV, pct=span>0?(startV-nowV)/span:0;
+  pct=Math.max(0,Math.min(1,pct));
+  document.getElementById(pfx+'-pct').textContent=Math.round(pct*100)+'%';
+  document.getElementById(pfx+'-fill').style.width=(pct*100)+'%';
+  document.getElementById(pfx+'-ini').textContent=br(startV)+unit;
+  document.getElementById(pfx+'-now').textContent=br(nowV)+unit;
+  document.getElementById(pfx+'-alvo').textContent=br(alvoV)+unit;
+}
+function renderProgresso(){
+  var card=document.getElementById('prog-card'); if(!card)return;
+  var cfg=D.inicio&&D.inicio.corte;
+  if(!cfg){card.style.display='none';return;}
+  card.style.display='';
+  var lw=progLastWeekly();
+  var pNow=lw&&!isNaN(wkNum(lw.peso))?wkNum(lw.peso):cfg.pesoStart;
+  var cNow=lw&&!isNaN(wkNum(lw.cint))?wkNum(lw.cint):cfg.cintStart;
+  progBar(cfg.pesoStart,cfg.pesoAlvo,pNow,'prog-peso',' kg');
+  progBar(cfg.cintStart,cfg.cintAlvo,cNow,'prog-cint',' cm');
+  var fP=pNow-cfg.pesoAlvo, fC=cNow-cfg.cintAlvo, t=[];
+  t.push(fP>0.05?'Faltam '+br(fP)+' kg para '+br(cfg.pesoAlvo):'Peso na meta 🎯');
+  t.push(fC>0.05?br(fC)+' cm de cintura para '+br(cfg.cintAlvo):'cintura na meta');
+  document.getElementById('prog-note').innerHTML=t.join(' · ')+'. A régua é a cintura; o peso é leitura.';
 }
 
 /* ---------- SUPLEM ---------- */
@@ -457,19 +503,19 @@ function renderCiclo(){
 
 /* ---------- DIETA (seletor por refeição) ---------- */
 function thou(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
-function dietDia(){return D.dieta.dia||D.dieta.fixas||D.dieta.refeicoes||[];}
-function dietGruposList(){return dietDia().filter(function(s){return s.opcoes;});}
+function dietFixas(){return D.dieta.fixas||D.dieta.refeicoes||[];}
+function dietGrupos(){return D.dieta.grupos||[];}
 function dietSel(){
   var s=get('dieta_sel'), tk=key(today0()), def=D.dieta.default||{};
-  if(s.d!==tk){s={d:tk}; dietGruposList().forEach(function(g){s[g.grupo]=def[g.grupo]||(g.opcoes[0]&&g.opcoes[0].id);});}
+  if(s.d!==tk){s={d:tk}; dietGrupos().forEach(function(g){s[g.id]=def[g.id]||(g.opcoes[0]&&g.opcoes[0].id);});}
   return s;
 }
 function pickDiet(g,o){var s=dietSel();s[g]=o;s.d=key(today0());set('dieta_sel',s);renderDieta();renderInicio();}
 function selMeals(){
-  var s=dietSel(), out=[];
-  dietDia().forEach(function(slot){
-    if(slot.opcoes){var pick=null; slot.opcoes.forEach(function(op){if(op.id===s[slot.grupo])pick=op;}); out.push(pick||slot.opcoes[0]);}
-    else out.push(slot);
+  var s=dietSel(), out=dietFixas().slice();
+  dietGrupos().forEach(function(g){
+    var pick=null; g.opcoes.forEach(function(op){if(op.id===s[g.id])pick=op;});
+    out.push(pick||g.opcoes[0]);
   });
   return out;
 }
@@ -502,11 +548,10 @@ function renderDieta(){
     else if(meta.p)base+=' · <span style="color:var(--green)">proteína ok</span>';
     ml.innerHTML=base;
   }
-  var h=''; dietDia().forEach(function(slot){
-    if(slot.opcoes){
-      h+='<div class="grphd">'+slot.th+(slot.tm?'<span class="tm">'+slot.tm+'</span>':'')+'<span class="grpick">'+(slot.label||'escolher')+'</span></div>';
-      slot.opcoes.forEach(function(op){h+=dietMealCard(op,true,s[slot.grupo]===op.id,"pickDiet('"+slot.grupo+"','"+op.id+"')");});
-    } else { h+=dietMealCard(slot,false,false,null); }
+  var h=''; dietFixas().forEach(function(m){h+=dietMealCard(m,false,false,null);});
+  dietGrupos().forEach(function(g){
+    h+='<div class="grphd">'+g.th+(g.tm?'<span class="tm">'+g.tm+'</span>':'')+'<span class="grpick">'+(g.label||'escolher')+'</span></div>';
+    g.opcoes.forEach(function(op){h+=dietMealCard(op,true,s[g.id]===op.id,"pickDiet('"+g.id+"','"+op.id+"')");});
   });
   document.getElementById('diet-list').innerHTML=h;
   document.getElementById('diet-nota').textContent=D.dieta.nota||'';
@@ -627,7 +672,7 @@ document.addEventListener('click',function(e){
   var ch=e.target.closest('.chip');
   if(ch){var k2=ch.dataset.k, i=ch.dataset.s, o={}; var cur=get(k2); o['s'+i]=!cur['s'+i]; set(k2,o); ch.classList.toggle('on'); return;}
   var dl=e.target.closest('.del');
-  if(dl){wkSave(wkGet().filter(function(x){return x.d!==dl.dataset.wd})); renderWeekly();}
+  if(dl){wkSave(wkGet().filter(function(x){return x.d!==dl.dataset.wd})); renderWeekly(); renderProgresso();}
 });
 document.addEventListener('input',function(e){
   var t=e.target;
@@ -645,7 +690,7 @@ document.getElementById('wk-add').addEventListener('click',function(){
   var arr=wkGet(), k=key(today0()), found=false;
   arr.forEach(function(e){if(e.d===k){e.peso=p;e.cint=c;found=true;}});
   if(!found)arr.push({d:k,peso:p,cint:c});
-  wkSave(arr); pEl.value='';cEl.value=''; renderWeekly();
+  wkSave(arr); pEl.value='';cEl.value=''; renderWeekly(); renderProgresso();
 });
 /* backup / restaurar */
 document.getElementById('wk-copy').addEventListener('click',function(){
@@ -674,14 +719,14 @@ document.getElementById('wk-restore-go').addEventListener('click',function(){
     if(!r){msg.textContent='Cole o histórico antes de restaurar.';return;}
     msg.textContent='Restaurado: '+r.added+' novo'+(r.added===1?'':'s')+', '+r.updated+' atualizado'+(r.updated===1?'':'s')+'. Total agora: '+r.total+'.';
     document.getElementById('wk-restore-box').style.display='none'; ta.value='';
-    renderWeekly();
+    renderWeekly(); renderProgresso();
   }catch(e){msg.textContent='Texto inválido. Cole exatamente o que foi copiado pelo botão.';}
 });
 
 /* ---------- carga dos dados (anti-cache: sempre pega a versão nova) ---------- */
 var FILES=['inicio','dieta','suplementos','ciclo','tirze'], v='?v='+Date.now();
 Promise.all(FILES.map(function(f){return fetch('dados/'+f+'.json'+v,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(f+'.json '+r.status);return r.json()}).then(function(j){D[f]=j;});}))
-.then(function(){ renderInicio();renderSupl();renderTirze();renderCiclo();renderDieta();renderWeekly(); })
+.then(function(){ renderInicio();renderSupl();renderTirze();renderCiclo();renderDieta();renderWeekly();renderProgresso(); })
 .catch(function(err){
   var box=document.createElement('div'); box.className='loaderr';
   box.innerHTML='<b>Não consegui carregar os dados.</b> '+err.message+'<br>Puxe para recarregar. Se persistir, um dos arquivos em dados/ está com erro.';
