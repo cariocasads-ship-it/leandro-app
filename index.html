@@ -309,8 +309,6 @@
 /* =====================================================================
    ESQUELETO — não precisa editar. Os dados ficam em dados/*.json:
    dieta.json · suplementos.json · ciclo.json · tirze.json · inicio.json
-   Barra de progresso do corte lê inicio.corte {pesoStart,pesoAlvo,cintStart,cintAlvo}
-   e o último registro da Leitura da Semana (localStorage).
    ===================================================================== */
 const STORE='leandro_v3';
 const DAY=864e5, DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -388,7 +386,7 @@ function renderInicio(){
   document.getElementById('ini-escada').innerHTML=escadaHTML(D.tirze.escada,'step');
 }
 
-/* ---------- PROGRESSO DO CORTE (lê inicio.corte + Leitura da Semana) ---------- */
+/* ---------- PROGRESSO DO CORTE (le inicio.corte + Leitura da Semana) ---------- */
 function progLastWeekly(){
   var a=wkGet().slice().sort(function(x,y){return x.d<y.d?-1:1});
   return a.length?a[a.length-1]:null;
@@ -503,19 +501,19 @@ function renderCiclo(){
 
 /* ---------- DIETA (seletor por refeição) ---------- */
 function thou(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
-function dietFixas(){return D.dieta.fixas||D.dieta.refeicoes||[];}
-function dietGrupos(){return D.dieta.grupos||[];}
+function dietDia(){return D.dieta.dia||D.dieta.fixas||D.dieta.refeicoes||[];}
+function dietGruposList(){return dietDia().filter(function(s){return s.opcoes;});}
 function dietSel(){
   var s=get('dieta_sel'), tk=key(today0()), def=D.dieta.default||{};
-  if(s.d!==tk){s={d:tk}; dietGrupos().forEach(function(g){s[g.id]=def[g.id]||(g.opcoes[0]&&g.opcoes[0].id);});}
+  if(s.d!==tk){s={d:tk}; dietGruposList().forEach(function(g){s[g.grupo]=def[g.grupo]||(g.opcoes[0]&&g.opcoes[0].id);});}
   return s;
 }
 function pickDiet(g,o){var s=dietSel();s[g]=o;s.d=key(today0());set('dieta_sel',s);renderDieta();renderInicio();}
 function selMeals(){
-  var s=dietSel(), out=dietFixas().slice();
-  dietGrupos().forEach(function(g){
-    var pick=null; g.opcoes.forEach(function(op){if(op.id===s[g.id])pick=op;});
-    out.push(pick||g.opcoes[0]);
+  var s=dietSel(), out=[];
+  dietDia().forEach(function(slot){
+    if(slot.opcoes){var pick=null; slot.opcoes.forEach(function(op){if(op.id===s[slot.grupo])pick=op;}); out.push(pick||slot.opcoes[0]);}
+    else out.push(slot);
   });
   return out;
 }
@@ -548,10 +546,11 @@ function renderDieta(){
     else if(meta.p)base+=' · <span style="color:var(--green)">proteína ok</span>';
     ml.innerHTML=base;
   }
-  var h=''; dietFixas().forEach(function(m){h+=dietMealCard(m,false,false,null);});
-  dietGrupos().forEach(function(g){
-    h+='<div class="grphd">'+g.th+(g.tm?'<span class="tm">'+g.tm+'</span>':'')+'<span class="grpick">'+(g.label||'escolher')+'</span></div>';
-    g.opcoes.forEach(function(op){h+=dietMealCard(op,true,s[g.id]===op.id,"pickDiet('"+g.id+"','"+op.id+"')");});
+  var h=''; dietDia().forEach(function(slot){
+    if(slot.opcoes){
+      h+='<div class="grphd">'+slot.th+(slot.tm?'<span class="tm">'+slot.tm+'</span>':'')+'<span class="grpick">'+(slot.label||'escolher')+'</span></div>';
+      slot.opcoes.forEach(function(op){h+=dietMealCard(op,true,s[slot.grupo]===op.id,"pickDiet('"+slot.grupo+"','"+op.id+"')");});
+    } else { h+=dietMealCard(slot,false,false,null); }
   });
   document.getElementById('diet-list').innerHTML=h;
   document.getElementById('diet-nota').textContent=D.dieta.nota||'';
