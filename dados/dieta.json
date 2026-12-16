@@ -1,5 +1,5 @@
 {
- "versao": "corte 09/12–17/01 · seletor",
+ "versao": "corte 09/12–17/01 · seletor (sobrecoxa 15/12)",
  "meta": { "kcal": 2210, "p": 195 },
  "dia": [
   {
@@ -43,10 +43,10 @@
    "tm": "~12h",
    "items": [
     { "n": "200 g arroz branco", "d": "porção do corte · P5 · C56 · G1 · 260 kcal" },
-    { "n": "170 g pernil suíno (magro, air fryer)", "d": "gordura aparente retirada; entrou no lugar do frango · P48 · C0 · G15 · 335 kcal" },
+    { "n": "180 g sobrecoxa de frango (sem pele, limpa, air fryer)", "d": "voltou no lugar do pernil; gordura aparente retirada · P47 · C0 · G18 · 350 kcal" },
     { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" }
    ],
-   "mc": { "c": 70, "p": 56, "g": 16, "k": 665 }
+   "mc": { "c": 70, "p": 55, "g": 19, "k": 680 }
   },
   {
    "grupo": "tarde",
@@ -82,12 +82,12 @@
    "tm": "~20h",
    "items": [
     { "n": "200 g arroz branco", "d": "porção do corte · P5 · C56 · G1 · 260 kcal" },
-    { "n": "170 g pernil suíno (magro, air fryer)", "d": "gordura aparente retirada · P48 · C0 · G15 · 335 kcal" },
+    { "n": "180 g sobrecoxa de frango (sem pele, limpa, air fryer)", "d": "voltou no lugar do pernil; gordura aparente retirada · P47 · C0 · G18 · 350 kcal" },
     { "n": "200 g legumes (quiabo + abóbora)", "d": "P3 · C14 · G0 · 70 kcal" }
    ],
-   "mc": { "c": 70, "p": 56, "g": 16, "k": 665 }
+   "mc": { "c": 70, "p": 55, "g": 19, "k": 680 }
   }
  ],
  "default": { "cafe": "ovos", "tarde": "shake" },
- "nota": "CORTE até 17/01 (bioimpedância no dia 18). Alvo ~2.210 kcal, piso de proteína ~195 g. Ordem do dia: pré-treino (fixo), café (overnight ou pão com ovo), almoço (fixo), tarde (açaí ou shake), jantar (fixo). Fixas com pernil no lugar do frango, arroz em 200 g, sem azeite (o pernil já traz gordura). Você escolhe UM café e UMA opção da tarde; o total mostra o que você clicou e avisa se a proteína ficou abaixo do piso. A seleção zera a cada dia. Dia mais enxuto: pão com ovo + shake (~2.150). Dia pesado: overnight + açaí (~2.500, quase manutenção), use só como folga. Overnight é o melhor pós-treino nos dias de treino puxado (whey + carbo repõem glicogênio e seguram o cortisol); pão com ovo nos dias leves, que a L-leucina das 08h cobre a leucina dos ovos. Com a tirze em 5 mg cortando a fome, o risco é faltar proteína: comer por relógio e fechar o piso mesmo sem apetite."
+ "nota": "CORTE até 17/01 (bioimpedância no dia 18). Alvo ~2.210 kcal, piso de proteína ~195 g. Ordem do dia: pré-treino (fixo), café (overnight ou pão com ovo), almoço (fixo), tarde (açaí ou shake), jantar (fixo). Fixas com sobrecoxa de frango (sem pele, limpa, air fryer) em 180 g assada, de volta no lugar do pernil (15/12); arroz em 200 g; sem azeite (a sobrecoxa já traz gordura). Você escolhe UM café e UMA opção da tarde; o total mostra o que você clicou e avisa se a proteína ficou abaixo do piso. A seleção zera a cada dia. Dia mais enxuto: pão com ovo + shake (~2.180). Dia pesado: overnight + açaí (~2.530, quase manutenção), use só como folga. Overnight é o melhor pós-treino nos dias de treino puxado (whey + carbo repõem glicogênio e seguram o cortisol); pão com ovo nos dias leves, que a L-leucina das 08h cobre a leucina dos ovos. Com a tirze em 5 mg cortando a fome, o risco é faltar proteína: comer por relógio e fechar o piso mesmo sem apetite."
 }
