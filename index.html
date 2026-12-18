@@ -200,10 +200,10 @@
       <div class="wk-form"><button class="wk-btn" id="wk-restore-go">Restaurar agora</button><button class="wk-bk-btn" id="wk-restore-cancel" style="flex:0 0 auto">Cancelar</button></div>
     </div>
     <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:4px">
-      <div class="wk-rule"><span class="tg" style="background:var(--green)"></span><div><div class="ri">Só o peso subiu, cintura parada</div><div class="ra">É o alvo. Mantenha a comida como está.</div></div></div>
-      <div class="wk-rule"><span class="tg" style="background:var(--red)"></span><div><div class="ri">Peso e cintura subindo juntos</div><div class="ra">Superávit grande. Tire ~150 a 200 kcal (ex.: menos arroz ou 1 scoop), sem zerar. Exceção: se subiu a dose do ciclo nos últimos ~14 dias, é provável retenção, espere assentar.</div></div></div>
-      <div class="wk-rule"><span class="tg" style="background:var(--blue)"></span><div><div class="ri">Tudo parado por ~3 semanas</div><div class="ra">Suba ~150 a 200 kcal em carbo (arroz ou fruta) e observe.</div></div></div>
-      <div class="wk-rule"><span class="tg" style="background:var(--orange)"></span><div><div class="ri">Peso caiu</div><div class="ra">Você recuou de novo. Retome o superávit, sem susto. Exceção: se baixou a dose do ciclo nos últimos ~14 dias, é água saindo, não mexa na comida.</div></div></div>
+      <div class="wk-rule"><span class="tg" style="background:var(--green)"></span><div><div class="ri">Cintura cedendo</div><div class="ra">É o corte funcionando. Mantém o déficit e a proteína (~195 g); a balança é só leitura.</div></div></div>
+      <div class="wk-rule"><span class="tg" style="background:var(--blue)"></span><div><div class="ri">Peso caindo, cintura ainda parada</div><div class="ra">Começo de corte ou mudança do ciclo: boa parte é água, não gordura. Siga, a cintura responde depois.</div></div></div>
+      <div class="wk-rule"><span class="tg" style="background:var(--red)"></span><div><div class="ri">Peso e cintura subindo</div><div class="ra">O déficit furou. Revê porções e extras e segura a proteína. Exceção: se o ciclo subiu nos últimos ~14 dias, parte é água, espere assentar.</div></div></div>
+      <div class="wk-rule"><span class="tg" style="background:var(--orange)"></span><div><div class="ri">Tudo parado por ~3 semanas</div><div class="ra">Corte empacou. Tira ~150 a 200 kcal do carbo, ou mete o cardio zona 2 antes (um lever por vez).</div></div></div>
     </div>
   </div>
   <div class="card">
@@ -599,19 +599,22 @@ function verdictHTML(arr){
   if(arr.length>=4){var rec=arr.slice(-2), old=arr.slice(-4,-2); dP=avg(rec,'peso')-avg(old,'peso'); dC=avg(rec,'cint')-avg(old,'cint'); janela='média das últimas 2 vs 2 anteriores';}
   else{var last=arr[arr.length-1], first=arr[0]; dP=wkNum(last.peso)-wkNum(first.peso); dC=wkNum(last.cint)-wkNum(first.cint); janela='poucos dados ainda, leitura provisória';}
   var bg,col,icon,ttl,act;
-  if(!isNaN(dP)&&dP<=-0.3){
-    var rd=recentDoseChange('down');
-    if(rd){bg='#3a2a14';col='#ffb75a';icon='🟠';ttl='Peso caiu, mas você baixou a dose '+diasTxt(rd.days);act='Provável água saindo depois da redução de dose ('+fmt(parse(rd.change.date))+'), não perda de músculo nem falta de comida. Não suba a comida por causa disso: segure e releia depois de ~2 semanas.';}
-    else{bg='#3a2a14';col='#ffb75a';icon='🟠';ttl='Peso caiu';act='Você recuou de novo. Retome o superávit leve e sustente; o inchaço da reintrodução passa.';}
+  var rddown=recentDoseChange('down'), rdup=recentDoseChange('up');
+  if(!isNaN(dC)&&dC<=-0.3){
+    bg='#122619';col='#6fd69a';icon='🟢';ttl='Cintura cedendo, o corte está funcionando';
+    act='A régua andou na direção certa. Mantém o déficit e a proteína (~195 g); a balança é só leitura.'+((!isNaN(dP)&&dP<=-1.5)?' Se a queda vier muito rápida semana após semana, afrouxa ~150 kcal pra proteger músculo.':'');
   }
-  else if(!isNaN(dC)&&!isNaN(dP)&&dC>=1.0&&dP>=0.3){
-    var ru=recentDoseChange('up');
-    if(ru){bg='#3a2a14';col='#ffb75a';icon='🟠';ttl='Peso e cintura subiram, mas você subiu a dose '+diasTxt(ru.days);act='Parte desse ganho é provável retenção de água da subida de dose ('+fmt(parse(ru.change.date))+'), não gordura. Não corte caloria agora: espere a dose assentar (cerca de 2 semanas) e releia. Só corte se peso E cintura continuarem subindo depois disso.';}
-    else{bg='#2a1416';col='#ff8a86';icon='🔴';ttl='Peso e cintura subindo juntos';act='Superávit grande demais. Tire ~150 a 200 kcal (ex.: menos arroz ou 1 scoop de whey), sem zerar a comida.';}
+  else if(!isNaN(dP)&&dP<=-0.3&&(isNaN(dC)||dC<0.3)){
+    bg='#1b2a4a';col='#2f6bff';icon='🔵';ttl='Peso caindo, cintura ainda parada';
+    act=(rddown?'Parte é água da mudança recente do ciclo em '+fmt(parse(rddown.change.date))+' (dose total menor), não tudo gordura. ':'Começo de corte costuma ser água e glicogênio saindo, não gordura ainda. ')+'Não é recuo: você está em corte, peso caindo é o esperado. Siga sem mexer na comida; a cintura responde depois.';
   }
-  else if(!isNaN(dC)&&dC>=1.0){bg='#2a1416';col='#ff8a86';icon='🔴';ttl='Cintura subindo com o peso parado';act='Não suba a comida. Provável água, intestino ou medida; segure e remeça na próxima semana. Se persistir 2 semanas, tire ~150 kcal.';}
-  else if(!isNaN(dP)&&dP>=0.3){bg='#122619';col='#6fd69a';icon='🟢';ttl='Só o peso subiu, cintura segurando';act='É exatamente o alvo. Mantenha a comida como está e não mexa.';}
-  else{bg='#1b2a4a';col='#2f6bff';icon='🔵';ttl='Praticamente parado';act=(arr.length>=3?'Já faz algumas semanas assim. Suba ~150 a 200 kcal em carbo (arroz ou fruta) e observe.':'Segure mais 1 a 2 semanas antes de mexer na comida.');}
+  else if(!isNaN(dC)&&dC>=1.0&&!isNaN(dP)&&dP>=0.3){
+    if(rdup){bg='#3a2a14';col='#ffb75a';icon='🟠';ttl='Subiram, mas o ciclo subiu '+diasTxt(rdup.days);act='Parte do ganho é retenção de água da mudança do ciclo em '+fmt(parse(rdup.change.date))+', não gordura. Espere assentar (~2 semanas) e releia pela cintura.';}
+    else{bg='#2a1416';col='#ff8a86';icon='🔴';ttl='Peso e cintura subindo no corte';act='O déficit furou (porções ou extras). Revê a comida, segura a proteína e volta ao plano; o corte se corrige pela comida, não pela balança.';}
+  }
+  else if(!isNaN(dC)&&dC>=1.0){bg='#3a2a14';col='#ffb75a';icon='🟠';ttl='Cintura subiu com o peso quieto';act='Provável água, intestino ou a própria medida, não gordura nova. Não reaja; remeça na próxima semana. Se persistir 2 semanas, revê a comida.';}
+  else if(!isNaN(dP)&&dP>=0.3){bg='#1b2a4a';col='#2f6bff';icon='🔵';ttl='Peso subiu, cintura segurando';act='No corte isso costuma ser água ou glicogênio (ceia, refeição livre, mais carbo), não gordura: a régua não mexeu. Siga; se a cintura subir junto nas próximas semanas, aí sim revê a comida.';}
+  else{bg='#1b2a4a';col='#2f6bff';icon='🔵';ttl='Corte praticamente parado';act=(arr.length>=3?'Já faz algumas semanas assim. A manutenção cai conforme você seca: tira ~150 a 200 kcal do carbo, ou mete o cardio zona 2 antes (um lever por vez).':'Segure mais 1 a 2 semanas antes de mexer; decida pela tendência, não por uma leitura.');}
   return '<div class="wk-verdict" style="background:'+bg+';color:'+col+'"><div class="vt">'+icon+' '+ttl+'</div>'+act+'<div style="font-size:11px;opacity:.75;margin-top:5px">Δ peso '+(isNaN(dP)?'—':br(dP)+' kg')+' · Δ cintura '+(isNaN(dC)?'—':br(dC)+' cm')+' ('+janela+')</div></div>';
 }
 /* ---------- backup / restaurar (histórico fica só no aparelho) ---------- */
